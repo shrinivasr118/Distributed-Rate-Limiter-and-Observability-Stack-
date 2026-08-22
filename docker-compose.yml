@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # The FastAPI Application
   api:
@@ -22,10 +20,25 @@ services:
     image: prom/prometheus:latest
     ports:
       - "9090:9090"
-   
+    configs:
+      - source: prom_config
+        target: /etc/prometheus/prometheus.yml
+
+  # Dashboard for Observability
   grafana:
     image: grafana/grafana:latest
     ports:
       - "3000:3000"
     depends_on:
       - prometheus
+
+# Here is the hardcoded Prometheus configuration!
+configs:
+  prom_config:
+    content: |
+      global:
+        scrape_interval: 5s
+      scrape_configs:
+        - job_name: 'fastapi_app'
+          static_configs:
+            - targets: ['api:8000']
