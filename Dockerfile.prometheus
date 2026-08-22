@@ -1,0 +1,3 @@
+FROM prom/prometheus:latest
+# Copy the local prometheus.yml into the container's config directory
+COPY prometheus.yml /etc/prometheus/prometheus.yml
